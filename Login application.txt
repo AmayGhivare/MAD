@@ -1,0 +1,229 @@
+XML code:
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Login Application"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:background="#6A0DAD"
+        android:textSize="28sp"
+        android:padding="12dp"
+        android:gravity="center"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enter Username"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp"/>
+
+    <EditText
+        android:id="@+id/Edname"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Your Username"
+        android:inputType="textPersonName"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enter Password"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginTop="15dp"/>
+
+    <EditText
+        android:id="@+id/Edpassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Your Password"
+        android:inputType="textPassword"/>
+
+    <CheckBox
+        android:id="@+id/showPassword"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show Password"/>
+
+    <Button
+        android:id="@+id/Loginbtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Login"
+        android:layout_marginTop="10dp"/>
+
+    <Button
+        android:id="@+id/Clearbtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Clear"/>
+
+    <Button
+        android:id="@+id/Logoutbtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Logout"/>
+
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#6A0DAD"
+        android:gravity="center"
+        android:layout_marginTop="15dp"/>
+
+    <TextView
+        android:id="@+id/counter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Successful Login: 0"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:layout_marginTop="10dp"/>
+
+</LinearLayout>
+
+
+java :
+
+package com.example.loginapplication;
+
+import android.os.Bundle;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText name, password;
+    Button Loginbtn, Clearbtn, Logoutbtn;
+    CheckBox showPassword;
+    TextView res, counter;
+
+    int loginCount = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        name = findViewById(R.id.Edname);
+        password = findViewById(R.id.Edpassword);
+
+        Loginbtn = findViewById(R.id.Loginbtn);
+        Clearbtn = findViewById(R.id.Clearbtn);
+        Logoutbtn = findViewById(R.id.Logoutbtn);
+
+        showPassword = findViewById(R.id.showPassword);
+
+        res = findViewById(R.id.result);
+        counter = findViewById(R.id.counter);
+
+        // Show and Hide Password
+
+        showPassword.setOnCheckedChangeListener((buttonView, isChecked) -> {
+
+            if (isChecked) {
+
+                password.setTransformationMethod(
+                        HideReturnsTransformationMethod.getInstance());
+
+            } else {
+
+                password.setTransformationMethod(
+                        PasswordTransformationMethod.getInstance());
+
+            }
+
+            password.setSelection(password.getText().length());
+
+        });
+
+        // Login Button
+
+        Loginbtn.setOnClickListener(v -> {
+
+            String username = name.getText().toString().trim();
+            String pass = password.getText().toString();
+
+            if (username.isEmpty()) {
+
+                name.setError("Please enter username");
+
+            } else if (pass.isEmpty()) {
+
+                password.setError("Please enter password");
+
+            } else {
+
+                loginCount++;
+
+                res.setText("Welcome " + username + "!");
+
+                counter.setText("Successful Login: " + loginCount);
+
+                Toast.makeText(this,
+                        "Login Successful",
+                        Toast.LENGTH_SHORT).show();
+            }
+
+        });
+
+        // Clear Button
+
+        Clearbtn.setOnClickListener(v -> {
+
+            name.setText("");
+            password.setText("");
+            res.setText("");
+
+            showPassword.setChecked(false);
+
+            name.requestFocus();
+
+            Toast.makeText(this,
+                    "All Fields Cleared",
+                    Toast.LENGTH_SHORT).show();
+
+        });
+
+        // Logout Button
+
+        Logoutbtn.setOnClickListener(v -> {
+
+            name.setText("");
+            password.setText("");
+
+            res.setText("You have logged out");
+
+            showPassword.setChecked(false);
+
+            name.requestFocus();
+
+            Toast.makeText(this,
+                    "Logout Successful",
+                    Toast.LENGTH_SHORT).show();
+
+        });
+
+    }
+}
